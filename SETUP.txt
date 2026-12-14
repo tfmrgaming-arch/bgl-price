@@ -1,0 +1,35 @@
+PUBLIC BGL PRICE PAGE - ONE-TIME SETUP (about 5 minutes)
+
+1. MAKE THE REPOSITORY
+   - Sign in at github.com (free account is fine).
+   - Click "+" (top right) > "New repository".
+   - Name it e.g. bgl-price, set it to Public, click "Create repository".
+
+2. UPLOAD THE SITE
+   - In the new repository click "uploading an existing file".
+   - Drag in everything from this folder: index.html, site.js, style.css,
+     data.json and the lib folder (drag the folder itself). SETUP.txt is optional.
+   - Click "Commit changes".
+
+3. TURN ON THE WEBSITE
+   - Repository > Settings > Pages.
+   - Source: "Deploy from a branch". Branch: main, folder: / (root). Save.
+   - After a minute the page is live at https://YOURNAME.github.io/bgl-price/
+
+4. MAKE A GITHUB KEY (only for this repository)
+   - github.com > your picture > Settings > Developer settings >
+     Personal access tokens > Fine-grained tokens > "Generate new token".
+   - Name: BGL tracker. Expiration: up to you (1 year max; renew when it expires).
+   - Repository access: "Only select repositories" > pick bgl-price.
+   - Permissions > Repository permissions > Contents: "Read and write".
+   - Generate, then copy the key (starts with github_pat_). You only see it once.
+
+5. CONNECT THE EXTENSION
+   - Open the tracker dashboard > "Public page (GitHub)".
+   - Repository: YOURNAME/bgl-price   GitHub key: paste it.
+   - Tick "Publish automatically", pick how often, click "Publish now".
+   - The status should say "Last published ...". The public page picks up
+     changes within a few minutes (GitHub caches pages for up to ~10 min).
+
+If you run the tracker on both the PC and the Mac, turn on "Publish
+automatically" on only ONE of them, otherwise they overwrite each other.

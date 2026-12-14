@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BGL buy price</title>
+<meta name="description" content="Live BGL buy price chart in USD, updated through the day.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>BGL buy price</h1>
+    <p class="sub" id="updated"><span class="live"></span>Loading…</p>
+  </div>
+  <div class="stats">
+    <div class="stat wide"><span class="label">Latest buy price</span><span id="sNow" class="big">–</span><span id="sNowDate" class="small"></span></div>
+    <div class="stat"><span class="label">24 hours</span><span id="s24" class="big">–</span></div>
+    <div class="stat"><span class="label">7 days</span><span id="s7" class="big">–</span></div>
+    <div class="stat"><span class="label">30 days</span><span id="s30" class="big">–</span></div>
+    <div class="stat"><span class="label">All-time high</span><span id="sHigh" class="big">–</span><span id="sHighDate" class="small"></span></div>
+  </div>
+</header>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="group" id="ranges">
+      <button data-ms="86400000">1D</button><button data-ms="604800000">1W</button><button data-ms="2592000000">1M</button>
+      <button data-ms="7776000000">3M</button><button data-ms="15552000000">6M</button><button data-ms="31536000000">1Y</button><button data-ms="0" class="on">All</button>
+    </div>
+    <div class="group">
+      <label><input type="checkbox" id="showBand"> 25–75% range</label>
+      <button id="resetZoom">Reset zoom</button>
+    </div>
+  </div>
+  <div class="chartwrap"><canvas id="chart"></canvas></div>
+  <p class="hint"><span id="viewInfo"></span> · Scroll to zoom · drag to move · Shift + drag to zoom into a box</p>
+</section>
+
+<footer>Buy price in USD per BGL: the median of buy offers posted by traders. Updates automatically; <a id="csv" href="#">download CSV</a>.</footer>
+
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/hammer.min.js"></script>
+<script src="lib/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="lib/chartjs-plugin-zoom.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
